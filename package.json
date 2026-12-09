@@ -3,9 +3,9 @@
   "version": "0.8.1",
   "description": "Free, offline, open-source design tool. An alternative to Canva that runs on your device.",
   "license": "MIT",
-  "author": "Manohar",
+  "author": "Akash",
   "type": "module",
-  "repository": "github:manoharys/paperwall",
+  "repository": "github:1227akash/paperwall",
   "engines": {
     "node": ">=20"
   },

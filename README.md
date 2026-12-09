@@ -11,7 +11,7 @@ Free, offline, yours.
 An open-source alternative to Canva that runs entirely on your device.
 No account. No upload. No watermark. No "Pro" wall.
 
-**[Open Paperwall](https://manoharys.github.io/paperwall/)** · [download the one-file app](https://github.com/manoharys/paperwall/releases/latest) · [scoreboard](SCOREBOARD.md)
+**[Open Paperwall](https://1227akash.github.io/paperwall/)** · [download the one-file app](https://github.com/1227akash/paperwall/releases/latest) · [scoreboard](SCOREBOARD.md)
 
 <img src="docs/assets/demo.gif" width="800" alt="Paperwall in use: pick a template, edit the headline, change the background gradient, add a sticker, resize the story to a square post, and download a transparent PNG with no watermark">
 
@@ -78,12 +78,12 @@ Not done yet: nothing.
 
 ## Use it
 
-- **In your browser:** [manoharys.github.io/paperwall](https://manoharys.github.io/paperwall/). Install it from the address bar to get an app that works offline.
-- **As one file:** download `paperwall.html` from the [latest release](https://github.com/manoharys/paperwall/releases/latest) and double-click it. That's the whole app (about 6 MB, all 92 fonts included).
+- **In your browser:** [1227akash.github.io/paperwall](https://1227akash.github.io/paperwall/). Install it from the address bar to get an app that works offline.
+- **As one file:** download `paperwall.html` from the [latest release](https://github.com/1227akash/paperwall/releases/latest) and double-click it. That's the whole app (about 6 MB, all 92 fonts included).
 - **From source:**
 
   ```bash
-  git clone https://github.com/manoharys/paperwall paperwall && cd paperwall
+  git clone https://github.com/1227akash/paperwall paperwall && cd paperwall
   npm run dev        # http://127.0.0.1:5173, no install needed
   npm run build      # dist/paperwall.html and the hostable site
   ```
@@ -142,7 +142,7 @@ Paperwall.
 
 ## License
 
-[MIT](LICENSE) © 2026 Manohar. Templates, icons and stickers made for Paperwall
+[MIT](LICENSE) © 2026 Akash. Templates, icons and stickers made for Paperwall
 are dedicated to the public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)),
 so you can use them in anything, including commercial work. Bundled fonts keep
 their own open licenses ([assets/fonts/LICENSES.md](assets/fonts/LICENSES.md)).

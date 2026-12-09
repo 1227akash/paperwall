@@ -182,7 +182,7 @@ export function renderHome(root, { openDesign, newDesign, toggleTheme, changeLan
         designsGrid)),
     h('footer', { class: 'home-foot' },
       h('p', null, icon('lock', 16), ' ', t('home.private')),
-      h('p', null, ...tn('home.footer', { code: h('a', { href: 'https://github.com/manoharys/paperwall', rel: 'noopener', target: '_blank' }, t('home.code')) }))));
+      h('p', null, ...tn('home.footer', { code: h('a', { href: 'https://github.com/1227akash/paperwall', rel: 'noopener', target: '_blank' }, t('home.code')) }))));
 
   fillDesigns();
 }

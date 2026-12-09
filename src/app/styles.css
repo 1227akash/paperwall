@@ -563,3 +563,86 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .tpl:hover .tpl-img, .note-swatch:hover { transform: none; }
 }
+
+
+/* ---------- Apple Liquid Glass (Glassmorphism) Theme ---------- */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 32px rgba(22, 22, 29, 0.10), 0 1px 2px rgba(22, 22, 29, 0.06);
+  --glass-blur: blur(24px) saturate(180%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-bg: rgba(28, 28, 36, 0.62);
+    --glass-bg-strong: rgba(32, 32, 42, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+:root[data-theme="dark"] {
+  --glass-bg: rgba(28, 28, 36, 0.62);
+  --glass-bg-strong: rgba(32, 32, 42, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(242, 92, 42, 0.12), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(47, 111, 237, 0.10), transparent 55%),
+    var(--paper);
+  background-attachment: fixed;
+}
+
+.topbar,
+.rail,
+.drawer,
+.inspector,
+.modal-card,
+.popover,
+.menu,
+.toast,
+.ctx-menu,
+.floating-bar,
+.page-strip {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border) !important;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.card,
+.tpl-card,
+.design-card,
+.chip,
+.pill {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 4px 16px rgba(22, 22, 29, 0.06);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease;
+}
+
+.card:hover,
+.tpl-card:hover,
+.design-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-highlight), 0 10px 26px rgba(22, 22, 29, 0.12);
+}
+
+.btn,
+button.primary,
+.tool-btn {
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
