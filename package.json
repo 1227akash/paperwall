@@ -1,0 +1,23 @@
+{
+  "name": "paperwall",
+  "version": "0.8.1",
+  "description": "Free, offline, open-source design tool. An alternative to Canva that runs on your device.",
+  "license": "MIT",
+  "author": "Akash",
+  "type": "module",
+  "repository": "github:1227akash/paperwall",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/unit/*.test.js",
+    "test:e2e": "node scripts/build.mjs && node --test --test-concurrency=1 test/e2e/*.test.js",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "scoreboard": "node scripts/scoreboard.mjs",
+    "video": "node scripts/build.mjs && node scripts/record-demo.mjs && node scripts/make-images.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}
