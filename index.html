@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paperwall — Design without the paywall</title>
+  <meta name="description" content="Free, offline, open-source alternative to Canva. One HTML file. No account, no upload, no watermark, no Pro wall." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f2eee8;
+      --ink: #181615;
+      --ink-muted: #5c5650;
+      --border: #e4ddd3;
+      --accent: #e04f33;
+      --accent-hover: #c93e24;
+      --accent-soft: rgba(224, 79, 51, 0.1);
+      --green: #16794c;
+      --green-soft: rgba(22, 121, 76, 0.1);
+      --radius: 14px;
+      --shadow: 0 12px 36px rgba(24, 22, 21, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131211;
+        --surface: #1c1a18;
+        --surface-alt: #252220;
+        --ink: #f4f1ec;
+        --ink-muted: #a69f96;
+        --border: #2f2b27;
+        --accent: #f26346;
+        --accent-hover: #ff775c;
+        --accent-soft: rgba(242, 99, 70, 0.14);
+        --green: #34c77b;
+        --green-soft: rgba(52, 199, 123, 0.14);
+        --shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin: 0 auto 20px;
+      max-width: 780px;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1.08rem, 2.2vw, 1.3rem);
+      color: var(--ink-muted);
+      max-width: 650px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-muted);
+      transform: translateY(-1px);
+    }
+
+    /* Demo Frame */
+    .demo-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .demo-url {
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .demo-media {
+      width: 100%;
+      display: block;
+      background: #111;
+    }
+
+    .demo-caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 56px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink-muted);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* How it's built */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .code-comment {
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/icons/icon.svg" alt="Paperwall logo" />
+        <span>Paperwall</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#use-it">Use It</a>
+        <a href="SCOREBOARD.md">Scoreboard</a>
+      </nav>
+      <a class="nav-cta" href="https://1227akash.github.io/paperwall/">Open App →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">✓ 181 of 181 features verified by browser tests</div>
+        <h1>Design without the paywall.</h1>
+        <p class="subtitle">
+          Free, offline, yours. An open-source alternative to Canva that runs entirely on your device as a single HTML file. No account. No upload. No watermark. No "Pro" wall.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://1227akash.github.io/paperwall/">Open Paperwall</a>
+          <a class="btn btn-secondary" href="https://github.com/1227akash/paperwall/releases/latest">Download One-File App</a>
+          <a class="btn btn-secondary" href="https://github.com/1227akash/paperwall">GitHub Repo</a>
+        </div>
+
+        <div class="demo-frame">
+          <div class="demo-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="demo-url">paperwall.html — offline &amp; local</span>
+          </div>
+          <video class="demo-media" autoplay loop muted playsinline poster="docs/assets/demo.gif">
+            <source src="docs/assets/demo.mp4" type="video/mp4" />
+            <img src="docs/assets/demo.gif" alt="Paperwall in use: pick a template, edit the headline, change the background gradient, add a sticker, resize the story to a square post, and download a transparent PNG with no watermark" />
+          </video>
+        </div>
+        <p class="demo-caption">
+          20 seconds, recorded from the real app · Pick a template, edit, resize, and export with zero watermarks.
+        </p>
+      </div>
+
+      <div class="stats-strip">
+        <div class="container stats-grid">
+          <div>
+            <div class="stat-num">397</div>
+            <div class="stat-label">Templates in 44 categories</div>
+          </div>
+          <div>
+            <div class="stat-num">92</div>
+            <div class="stat-label">Open-license font families</div>
+          </div>
+          <div>
+            <div class="stat-num">1,956</div>
+            <div class="stat-label">Built-in icons</div>
+          </div>
+          <div>
+            <div class="stat-num">198</div>
+            <div class="stat-label">Custom stickers</div>
+          </div>
+          <div>
+            <div class="stat-num">9</div>
+            <div class="stat-label">Languages (incl. RTL)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>What's free here? All of it.</h2>
+          <p>Including the exact features other design tools lock behind a monthly subscription.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">PNG</div>
+            <h3>Transparent &amp; 2x/3x PNGs</h3>
+            <p>Export crisp, high-resolution PNGs with transparent backgrounds and zero watermarks, ever.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⇄</div>
+            <h3>One-Click Resize</h3>
+            <p>Reflow a design to another format in one click — turn a social post into a story or slide deck effortlessly.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">◆</div>
+            <h3>Brand Kit</h3>
+            <p>Save your brand colors and fonts locally and apply them across any design in a single click.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">PDF</div>
+            <h3>Vector &amp; Print PDF</h3>
+            <p>Export vector PDFs with embedded font subsets (real, searchable text) or print-ready PDFs with bleed and crop marks.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">PPT</div>
+            <h3>Editable PowerPoint (.pptx)</h3>
+            <p>Generate real PowerPoint files with editable text, shapes, and pictures directly in your browser.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">QR</div>
+            <h3>Charts, Tables &amp; QR Codes</h3>
+            <p>Built-in charts, tables, QR code generator, and on-device plain background removal.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌐</div>
+            <h3>9 Languages + RTL</h3>
+            <p>Available in English, Español, Français, Deutsch, Português (Brasil), हिन्दी, العربية, 日本語, and ಕನ್ನಡ.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⌨</div>
+            <h3>Accessible by Design</h3>
+            <p>Works with a keyboard alone and with screen readers. Every template passes contrast and overflow checks.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Private &amp; Offline</h3>
+            <p>Your photos never leave your computer. A strict Content Security Policy blocks network calls unless you opt in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it's built</h2>
+          <p>Plain JavaScript, no framework, no dependencies. Clean-room engineered from public specifications.</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="card">
+            <h3>One SVG Renderer</h3>
+            <p>The page you edit and every file you download come from the exact same pure-function SVG renderer — true WYSIWYG.</p>
+          </div>
+          <div class="card">
+            <h3>In-Browser Writers</h3>
+            <p>Includes custom-written vector PDF, flattened PDF, PowerPoint (.pptx), ZIP, deflate, Brotli, and WOFF2 readers — all tested.</p>
+          </div>
+          <div class="card">
+            <h3>Clean Room, On Purpose</h3>
+            <p>Built from scratch. Templates, icons, and stickers are dedicated to the public domain (CC0) for commercial or personal use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="use-it">
+      <div class="container">
+        <div class="section-head">
+          <h2>Run it your way</h2>
+          <p>Use it in your browser, save it as a single 6 MB HTML file, or run it from source with Node 20+.</p>
+        </div>
+
+        <div class="code-box">
+          <div><span class="code-comment"># Clone and run locally (no npm install needed)</span></div>
+          <div>git clone https://github.com/1227akash/paperwall.git &amp;&amp; cd paperwall</div>
+          <div>npm run dev &nbsp;&nbsp;&nbsp;<span class="code-comment"># http://127.0.0.1:5173</span></div>
+          <div>npm run build &nbsp;<span class="code-comment"># builds dist/paperwall.html</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>MIT License © 2026 Akash · Templates, icons &amp; stickers are CC0</div>
+      <div class="footer-links">
+        <a href="https://github.com/1227akash/paperwall">GitHub</a>
+        <a href="https://github.com/1227akash/paperwall/releases/latest">Releases</a>
+        <a href="SCOREBOARD.md">Scoreboard</a>
+        <a href="docs/PARITY.md">Parity</a>
+        <a href="CLEAN_ROOM.md">Clean Room</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
